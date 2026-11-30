@@ -1,0 +1,15 @@
+name: llama4_scout
+provider: meta
+# Served locally with FP8 weights that vLLM quantizes from the BF16 checkpoint when it loads it
+# (Appendix D):
+#   vllm serve meta-llama/Llama-4-Scout-17B-16E-Instruct --tensor-parallel-size 4 --port 8000
+#     --quantization fp8 --dtype auto --max-model-len 16384 --gpu-memory-utilization 0.85
+#     --trust-remote-code
+model_id: "meta-llama/Llama-4-Scout-17B-16E-Instruct"
+base_url: "http://localhost:8000/v1"
+api_key_literal: "EMPTY"
+temperature: 0
+top_p: 0.95
+max_tokens_per_value: 10
+timeout_s: 900
+cache_dir: outputs/cache/llama4_scout

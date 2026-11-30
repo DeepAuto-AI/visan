@@ -3,49 +3,27 @@
 
 <head>
   <meta charset="utf-8">
-  <!-- Meta tags for social media banners, these should be filled in appropriatly as they are your "business card" -->
-  <!-- Replace the content tag with appropriate information -->
-  <meta name="description" content="DESCRIPTION META TAG">
-  <meta property="og:title" content="SOCIAL MEDIA TITLE TAG" />
-  <meta property="og:description" content="SOCIAL MEDIA DESCRIPTION TAG TAG" />
-  <meta property="og:url" content="URL OF THE WEBSITE" />
-  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X630-->
-  <meta property="og:image" content="static/image/your_banner_image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-
-
-  <meta name="twitter:title" content="TWITTER BANNER TITLE META TAG">
-  <meta name="twitter:description" content="TWITTER BANNER DESCRIPTION META TAG">
-  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X600-->
-  <meta name="twitter:image" content="static/images/your_twitter_banner_image.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <!-- Keywords for your paper to be indexed by-->
-  <meta name="keywords" content="KEYWORDS SHOULD BE PLACED HERE">
+  <meta name="description" content="Under two assumptions, we bound scenario drift in multimodal LLM forecasters, show it compounds on three open-weight models, falsify restating the scenario as a fix, and propose Visan, a one-chart prompt that cuts error on most models.">
+  <meta property="og:title" content="Visual Anchoring for Scenario-Guided Forecasting" />
+  <meta property="og:description" content="Under two assumptions, we bound scenario drift in multimodal LLM forecasters, show it compounds on three open-weight models, falsify restating the scenario as a fix, and propose Visan, a one-chart prompt that cuts error on most models." />
+  <meta property="og:url" content="https://deepauto-ai.github.io/visan/" />
+  <meta name="twitter:title" content="Visual Anchoring for Scenario-Guided Forecasting">
+  <meta name="twitter:description" content="Under two assumptions, we bound scenario drift in multimodal LLM forecasters, show it compounds on three open-weight models, falsify restating the scenario as a fix, and propose Visan, a one-chart prompt that cuts error on most models.">
+  <meta name="twitter:card" content="summary">
+  <meta name="keywords" content="scenario-guided forecasting, time series forecasting, multimodal large language models, scenario drift, visual anchoring, NeurIPS 2026">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
 
   <title>Visual Anchoring for Scenario-Guided Forecasting</title>
   <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
 
   <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="static/css/index.css">
 
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
   <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script src="static/js/bulma-carousel.min.js"></script>
-  <script src="static/js/bulma-slider.min.js"></script>
-  <script src="static/js/index.js"></script>
 </head>
 
 <body>
-
 
   <section class="hero">
     <div class="hero-body">
@@ -54,7 +32,6 @@
           <div class="column has-text-centered">
             <h1 class="title is-1 publication-title">Visual Anchoring for Scenario-Guided Forecasting</h1>
             <div class="is-size-5 publication-authors">
-              <!-- Paper authors -->
               <span class="author-block"><a href="https://itouchz.github.io" target="_blank">Patara
                   Trirat</a><sup>1</sup>, </span>
               <span class="author-block"><a href="https://scholar.google.com/citations?user=XzVo_fAAAAAJ"
@@ -88,18 +65,16 @@
 
             <div class="column has-text-centered">
               <div class="publication-links">
-                <!-- Arxiv PDF link -->
-                <!--                       <span class="link-block">
-                        <a href="https://arxiv.org/pdf/<ARXIV PAPER ID>.pdf" target="_blank"
-                        class="external-link button is-normal is-rounded is-dark">
-                        <span class="icon">
-                          <i class="fas fa-file-pdf"></i>
-                        </span>
-                        <span>Paper</span>
-                      </a>
-                    </span> -->
+                <span class="link-block">
+                  <a href="https://openreview.net/forum?id=cINiv4G0rX" target="_blank"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                    </span>
+                    <span>Paper</span>
+                  </a>
+                </span>
 
-                <!-- Supplementary PDF link -->
                 <span class="link-block">
                   <a href="static/pdfs/poster.pdf" target="_blank"
                     class="external-link button is-normal is-rounded is-dark">
@@ -110,7 +85,16 @@
                   </a>
                 </span>
 
-                <!-- Github link -->
+                <span class="link-block">
+                  <a href="static/pdfs/slides.pdf" target="_blank"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                    </span>
+                    <span>Slides</span>
+                  </a>
+                </span>
+
                 <span class="link-block">
                   <a href="https://github.com/deepauto-ai/visan" target="_blank"
                     class="external-link button is-normal is-rounded is-dark">
@@ -118,16 +102,6 @@
                       <i class="fab fa-github"></i>
                     </span>
                     <span>Code</span>
-                  </a>
-                </span>
-
-                <!-- ArXiv abstract Link -->
-                <span class="link-block">
-                  <a href="#" target="_blank" class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="ai ai-arxiv"></i>
-                    </span>
-                    <span>arXiv</span>
                   </a>
                 </span>
               </div>
@@ -138,10 +112,6 @@
     </div>
   </section>
 
-
-
-
-  <!-- Paper abstract -->
   <section class="section hero is-light">
     <div class="container is-max-desktop">
       <div class="columns is-centered has-text-centered">
@@ -162,7 +132,7 @@
               with the bound. An attention diagnostic with a decision rule fixed in advance links the drift to attention
               on one of three architectures. No single attention-dilution account therefore explains the drift, while
               the envelope holds whatever the mechanism. In place of text re-injection, we propose Visan
-              (<strong>Vis</strong>ual <strong></strong>An</strong>choring), a multimodal prompt that renders the lookback, the
+              (<strong>Vis</strong>ual <strong>An</strong>choring), a multimodal prompt that renders the lookback, the
               scenario, and the historical context as one chart. On What If TSF, Visan reduces forecast error on four
               of five MLLMs, significantly on three. On the long-horizon MacroLens benchmark, it beats text re-injection
               on four of five and the text-only prompt on two. A controlled decomposition shows that neither the
@@ -174,10 +144,7 @@
       </div>
     </div>
   </section>
-  <!-- End paper abstract -->
 
-
-  <!-- Paper poster -->
   <section class="hero is-small is-light">
     <div class="hero-body">
       <div class="container">
@@ -188,18 +155,18 @@
       </div>
     </div>
   </section>
-  <!--End paper poster -->
 
-
-  <!--BibTex citation -->
   <section class="section" id="BibTeX">
     <div class="container is-max-desktop content">
       <h2 class="title">BibTeX</h2>
-      <pre><code>TBD</code></pre>
+      <pre><code>@inproceedings{trirat2026visan,
+  title     = {Visual Anchoring for Scenario-Guided Forecasting},
+  author    = {Trirat, Patara and Heo, Jay and Lee, Heejun and Hwang, Sung Ju},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2026}
+}</code></pre>
     </div>
   </section>
-  <!--End BibTex citation -->
-
 
   <footer class="footer">
     <div class="container">
@@ -222,12 +189,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- Statcounter tracking code -->
-
-  <!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
-
-  <!-- End of Statcounter Code -->
 
 </body>
 

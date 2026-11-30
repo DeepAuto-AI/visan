@@ -1,0 +1,15 @@
+name: exaone4_5_33b
+provider: lg
+# Served locally from the FP8 checkpoint, through scripts/serve_exaone.py, which registers
+# EXAONE-4.5's text config before starting vLLM:
+#   python scripts/serve_exaone.py serve LGAI-EXAONE/EXAONE-4.5-33B-FP8 --tensor-parallel-size 4
+#     --port 8000 --dtype auto --max-model-len 32768 --gpu-memory-utilization 0.80 --trust-remote-code
+# (32768 tokens fit the longest re-injection prompt at H = 720.)
+model_id: "LGAI-EXAONE/EXAONE-4.5-33B-FP8"
+base_url: "http://localhost:8000/v1"
+api_key_literal: "EMPTY"
+temperature: 0
+top_p: 0.95
+max_tokens_per_value: 10
+timeout_s: 900
+cache_dir: outputs/cache/exaone4_5_33b

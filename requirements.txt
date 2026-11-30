@@ -1,0 +1,31 @@
+# The environment of the paper's runs (Python 3.11, CUDA 12.8). Install, in this order:
+#   1. torch:
+#      pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0+cu128 torchvision==0.26.0+cu128
+#   2. vLLM and the Transformers build that includes EXAONE-4.5, at these commits:
+#      pip install "vllm @ git+https://github.com/vllm-project/vllm.git@ec7aafc02ae86c41edf2f245df793a37bd097fc4"
+#      pip install "transformers @ git+https://github.com/nuxlear/transformers.git@31991e758f53bebaed91a066ed9ceb476a3c7777"
+#   3. this file: pip install -r requirements.txt
+# The scripts in paper/ need only numpy, scipy, omegaconf, matplotlib, pillow and fonttools.
+
+# Forecaster (vLLM and OpenRouter through the OpenAI client), configs, statistics, figures
+openai==2.33.0
+python-dotenv==1.2.2
+omegaconf==2.3.0
+numpy==2.2.6
+scipy==1.15.3
+matplotlib==3.10.9
+pillow==12.1.1
+fonttools==4.62.1
+
+# Model loading for the attention captures (sharding, FP8 checkpoints)
+accelerate==1.13.0
+compressed-tensors==0.15.0.1
+# Kernels: Qwen3.5's linear-attention layers, and vLLM
+flash-linear-attention==0.5.0
+fla-core==0.5.0
+flashinfer-python==0.6.7
+flashinfer-cubin==0.6.7
+
+# preprocessing/macrolens.py only
+pandas==3.0.2
+pyarrow==24.0.0

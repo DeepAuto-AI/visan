@@ -1,0 +1,13 @@
+name: qwen3_5_122b_a10b
+provider: alibaba
+# Served locally from the FP8 checkpoint:
+#   vllm serve Qwen/Qwen3.5-122B-A10B-FP8 --tensor-parallel-size 4 --port 8000 --dtype auto
+#     --max-model-len 16384 --gpu-memory-utilization 0.85 --max-num-seqs 128 --trust-remote-code
+model_id: "Qwen/Qwen3.5-122B-A10B-FP8"
+base_url: "http://localhost:8000/v1"
+api_key_literal: "EMPTY"
+temperature: 0
+top_p: 0.95
+max_tokens_per_value: 10
+timeout_s: 900
+cache_dir: outputs/cache/qwen3_5_122b_a10b

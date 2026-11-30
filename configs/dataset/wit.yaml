@@ -1,0 +1,61 @@
+name: wit
+data_dir: data/wit
+file: wit_v1.jsonl
+splits_file: splits.json
+default_task: long_term
+
+# Samples replaced by the next samples of the same domain, because some model emitted values
+# above 100 times the largest history value on them (paper Section 5.1). The runs behind
+# Tables 2, 3 and 5 and Figures 2 and 4 use this list. Set it to [] to load the samples without
+# replacement.
+excluded_sample_ids:
+  - Economy_long_term_0045
+  - Economy_long_term_0046
+  - Energy_long_term_0054
+  - Energy_long_term_0563
+  - Politics_long_term_0202
+  - Politics_long_term_0213
+  - Politics_long_term_0257
+  - Politics_long_term_0353
+  - Politics_long_term_0383
+  - Politics_long_term_0391
+  - Politics_long_term_0399
+  - Politics_long_term_0408
+  - Society_long_term_0001
+  - Society_long_term_0031
+  - Society_long_term_0054
+  - Society_long_term_0073
+  - Society_long_term_0082
+  - Society_long_term_0095
+  - Society_long_term_0106
+  - Society_long_term_0107
+  - Society_long_term_0110
+  - Society_long_term_0111
+  - Society_long_term_0113
+  - Society_long_term_0122
+  - Society_long_term_0134
+  - Society_long_term_0138
+  - Society_long_term_0153
+  - Society_long_term_0160
+  - Society_long_term_0166
+  - Society_long_term_0170
+  - Society_long_term_0193
+  - Society_long_term_0194
+  - Society_long_term_0200
+  - Society_long_term_0211
+  - Society_long_term_0233
+  - Society_long_term_0234
+  - Society_long_term_0236
+  - Society_long_term_0246
+  - Society_long_term_0255
+  - Society_long_term_0257
+  - Society_long_term_0259
+  - Society_long_term_0266
+  - Society_long_term_0273
+  - Society_long_term_0295
+  - Society_long_term_0299
+  - Society_long_term_0305
+  - Society_long_term_0350
+  - Society_long_term_0355
+  - Society_long_term_0359
+  - Society_long_term_0391

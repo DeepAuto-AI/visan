@@ -1,0 +1,13 @@
+name: gpt5_1
+provider: openai
+# Through OpenRouter (OPENROUTER_API_KEY). The seed is sent, but GPT-5.1 still returns different
+# forecasts for different seeds (Appendix C).
+model_id: "openai/gpt-5.1"
+base_url: "https://openrouter.ai/api/v1"
+api_key_env: "OPENROUTER_API_KEY"
+temperature: 0
+top_p: 0.95
+max_tokens_per_value: 10
+timeout_s: 900
+max_retries: 8
+cache_dir: outputs/cache/gpt5_1

@@ -1,0 +1,5 @@
+name: macrolens
+data_dir: data/macrolens
+file: macrolens_v1.jsonl
+splits_file: null  # all 1000 samples are the test set; no held-out split
+default_task: long_term
