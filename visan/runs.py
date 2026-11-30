@@ -1,11 +1,12 @@
-"""The saved runs: where each one lives, the name it was saved under, and the run logs.
+"""The saved runs: where each one lives, the name of its prompt in the file, and the run logs.
 
 outputs/<experiment>/runs/<model>/<sample>_seed<seed>_<name>.json   one run (a ForecastResult)
 outputs/attention/captures/<model>/<sample>_seed0_scenario.json      one attention capture
 outputs/<experiment>/logs/<model>.json                               the log of a driver
 
 The random-text and temperature runs sit beside the others (see run_path) and have logs of their
-own. The code uses the names of the paper; SAVED_NAMES gives the names the runs were saved under.
+own. The code uses the names of the paper; SAVED_NAMES gives the name of each prompt in the run
+files.
 """
 from __future__ import annotations
 
@@ -31,7 +32,7 @@ SAVED_NAMES = {
                       "reduced_precision": "text_lowprec", "csv_as_image": "csv_image",
                       "chart": "visan_k20", "chart_tail": "chart_tail20"},
 }
-# The robustness check of Section 5.6 saved its text-only and chart runs under these names.
+# The names of the text-only and chart runs of the robustness check of Section 5.6.
 SAVED_NAMES_ABOVE_ZERO = {"text_only": "no_fix_regen", "chart": "visan_regen"}
 FOLDERS = {"drift": "drift", "reinjection": "reinjection", "random_text": "reinjection",
            "decomposition": "decomposition", "attention": "attention"}
@@ -67,7 +68,7 @@ async def run_once(path: Path, horizon: int, generate) -> ForecastResult:
     saved with NaN values and the error, so it is never retried silently."""
     if path.exists():
         return ForecastResult.load(path)
-    label = re.sub(r"^.*_seed\d+_", "", path.stem)  # the saved name of the prompt
+    label = re.sub(r"^.*_seed\d+_", "", path.stem)  # the name of the prompt in the run file
     try:
         out = await generate()
         if not isinstance(out, ForecastResult):

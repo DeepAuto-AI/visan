@@ -15,7 +15,7 @@ The log holds the MAE and SMAPE of each prompt and every paired difference from 
 chart, with 95 % CIs from a bootstrap that resamples whole samples (paper/figure4.py reads it).
 With --temperature T (the robustness check of Section 5.6), the six prompts run again at
 temperature T, and the log also compares them with the temperature-0 text_only and chart runs.
-The log names the prompts as the saved runs do (visan.runs.SAVED_NAMES).
+The log names the prompts as the run files do (visan.runs.SAVED_NAMES).
 
     python -m experiments.decomposition llama4_scout     (vLLM serving it, or OPENROUTER_API_KEY)
     python -m experiments.decomposition exaone4_5_33b --temperature 0.3

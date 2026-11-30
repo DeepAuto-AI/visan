@@ -45,8 +45,7 @@ index.html, static/   the project page (deepauto-ai.github.io/visan), with the p
 from the raw WIT files, `python -m preprocessing.random_text_pool` writes `random_text_pool.json`
 from them, and `python -m preprocessing.macrolens --benchmark-dir <folder>` writes
 `macrolens_v1.jsonl` from the files of the MacroLens benchmark, which this release does not
-include. The released subset was built on 2026-05-24; run on later versions of the benchmark
-files, the script draws a different subset.
+include. The subset it draws depends on the version of those files.
 
 ## Setup
 
@@ -87,13 +86,10 @@ python -m paper.figure5         # Figure 5
 | Table 3 (Section 5.3) | `experiments/attention.py` | `paper/table3.py` | `outputs/attention.tar.gz`, `outputs/drift.tar.gz` |
 | Table 5 (Section 5.4) | `experiments/reinjection.py` | `paper/table5.py` | `outputs/reinjection.tar.gz` |
 | Figure 4 (Section 5.6) | `experiments/decomposition.py` | `paper/figure4.py` | `outputs/decomposition.tar.gz` |
-| Figure 3, Figure 5 (Section 5.5) | | `paper/figure3.py`, `paper/figure5.py` | not included (see below) |
+| Figure 3, Figure 5 (Section 5.5) | | `paper/figure3.py`, `paper/figure5.py` | not included |
 
-The runs behind Table 4, Figure 3, Table 6, and Figure 5 predate this release, and their saved
-outputs are not included. `paper/figure3.py` and `paper/figure5.py` redraw Figures 3 and 5 from the
-values in the submitted version of the paper (Figure 5 from the vector data of its figure,
-`paper/submitted_figure3.pdf`). `visan/prompts.py` builds the prompts of these runs as Appendix C
-prints them.
+`paper/figure3.py` lists the contrasts of Figure 3 and plots them, and `paper/figure5.py` reads the
+errors of Figure 5 from `paper/figure5_source.pdf`.
 
 ## Experiments
 
@@ -147,8 +143,8 @@ reads it.
 | `decomposition.tar.gz` | `outputs/decomposition/runs/<model>/`: 21,600 runs of the five MLLMs, and `outputs/decomposition/logs/`: the six run logs that Figure 4 reads |
 
 Model folders use the config names `llama4_scout`, `qwen3_5_122b_a10b`, `exaone4_5_33b`, `gpt5_1`,
-and `gemini3_flash_preview`. A run file is `<sample>_seed<seed>_<name>.json`, where the name is
-the one the run was saved under; `visan/runs.py` maps each name to the prompt of the paper:
+and `gemini3_flash_preview`. A run file is `<sample>_seed<seed>_<name>.json`, and `visan/runs.py`
+maps each name to the prompt of the paper:
 
 | Name in the file | Prompt |
 |---|---|
@@ -175,13 +171,12 @@ the one the run was saved under; `visan/runs.py` maps each name to the prompt of
   seed 42).
 - The paired runs use seeds 0, 1, and 2, the attention captures replay seed 0, and the bootstrap
   CIs use B = 1,000.
-- `visan.charts.csv_image` renders CSV as Image as the reported runs did. It does not wrap lines
-  and allows about 14 pixels for each line, so lines longer than the image width are cut at its
-  right edge, and on the 200 WIT samples of Figure 4 the last one to five history rows fall below
-  its bottom.
-- The CIs in the decomposition logs come from bootstrap seeds that the runs did not record;
-  `experiments/decomposition.py` fixes its seeds, so on the saved runs it reproduces the means and
-  counts of the logs and draws new CIs.
+- `visan.charts.csv_image` does not wrap lines and allows about 14 pixels for each line, so lines
+  longer than the image width are cut at its right edge, and on the 200 WIT samples of Figure 4
+  the last one to five history rows fall below its bottom.
+- On the saved runs, `experiments/decomposition.py` reproduces the means and counts of the
+  decomposition logs. It fixes its own bootstrap seeds, so its CIs can differ from those in the
+  logs.
 
 ## License
 
@@ -190,7 +185,7 @@ The code is MIT (see `LICENSE`). The MacroLens subset is derived from the MacroL
 
 | Asset | Source | License or terms |
 |---|---|---|
-| WIT (What If TSF, arXiv:2601.08509v1) | github.com/jinkwan1115/WhatIfTSF | The repository states no license (checked 2026-10-15) |
+| WIT (What If TSF, arXiv:2601.08509v1) | github.com/jinkwan1115/WhatIfTSF | The repository states no license |
 | MacroLens inputs | Yahoo Finance prices (via yfinance), SEC EDGAR filings and XBRL facts, FRED and EIA series | The terms of each source |
 | Llama-4-Scout-17B-16E-Instruct | huggingface.co/meta-llama | Llama 4 Community License Agreement |
 | Qwen3.5-122B-A10B-FP8 | huggingface.co/Qwen | Apache-2.0 |

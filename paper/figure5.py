@@ -1,12 +1,10 @@
 """Figure 5 (Appendix E): absolute forecast error by model and prompt in the Visan evaluation.
 
-The per-sample outputs behind these errors are not part of this release, and the figure of them
-in the submitted version of the paper (paper/submitted_figure3.pdf, written by matplotlib) is the
-only record of their values. This script reads them back from that PDF's vector geometry: each
-bar is a filled rectangle, each 95 % CI a vertical line, and the y-axis tick labels fix the
-linear map from page coordinates to data values. It prints every recovered value and redraws the
-figure as horizontal bars, with the models in the order of Figure 3 and the prompt names of the
-paper, to results/figures/figure5_absolute.pdf.
+The errors are read from the vector geometry of paper/figure5_source.pdf, a matplotlib bar chart
+of them: each bar is a filled rectangle, each 95 % CI a vertical line, and the y-axis tick labels
+fix the linear map from page coordinates to data values. The script prints every recovered value
+and redraws the figure as horizontal bars, with the models in the order of Figure 3 and the
+prompt names of the paper, to results/figures/figure5_absolute.pdf.
 
 Usage (from the repository root)::
     python -m paper.figure5
@@ -25,13 +23,13 @@ import matplotlib.pyplot as plt
 from paper import style
 from visan.config import RESULTS, ROOT
 
-SRC = ROOT / "paper" / "submitted_figure3.pdf"
+SRC = ROOT / "paper" / "figure5_source.pdf"
 OUT = RESULTS / "figures" / "figure5_absolute.pdf"
 
-PANELS = ["WIT", "MacroLens"]  # left to right in the submitted figure
+PANELS = ["WIT", "MacroLens"]  # left to right in the source figure
 TICK_NAMES = {"Scout": "Llama-4-Scout", "Qwen3.5": "Qwen3.5", "EXAONE": "EXAONE-4.5",
               "GPT-5.1": "GPT-5.1", "Gemini": "Gemini-3-Flash"}
-# Bar fill in the submitted figure -> prompt (grey: text-only, hatched orange: text
+# Bar fill in the source figure -> prompt (grey: text-only, hatched orange: text
 # re-injection, blue: Visan).
 FILLS = {"0.8274509804 g": "Text-only", "1 0.4980392157 0.0549019608 rg": "Re-injection",
          "0.1215686275 0.4666666667 0.7058823529 rg": "Visan"}

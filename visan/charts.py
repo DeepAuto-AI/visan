@@ -7,7 +7,7 @@ visan_chart    the Visan chart (Section 4, Appendix C, Figure 1b): a 1024 x 768 
 chunk_chart    the Chart of Section 5.6: the scenario title, all context items, a box of summary
                statistics, the history (blue circles), the values of the earlier chunks (red
                squares), and the band of the next chunk. It is redrawn for every chunk.
-csv_image      the CSV as Image prompt of Section 5.6, rendered as in the reported runs.
+csv_image      the CSV as Image prompt of Section 5.6.
 """
 from __future__ import annotations
 
@@ -176,9 +176,9 @@ def chunk_chart(history, scenario: str, k: int, earlier=None, *, context=None, d
 
 
 def csv_image(text: str) -> bytes:
-    """The text as a monospace PNG, 1024 px wide, as the reported CSV as Image runs rendered it.
-    Lines are not wrapped and the height allows about 14 px a line, so the image cuts lines at
-    its right edge and the last lines of a long prompt at its bottom (see the README)."""
+    """The text as a monospace PNG, 1024 px wide. Lines are not wrapped and the height allows
+    about 14 px a line, so the image cuts lines at its right edge and the last lines of a long
+    prompt at its bottom."""
     width_px, font_size, dpi = 1024, 9, 100
     lines = text.split("\n")
     h_px = max(200, int(len(lines) * font_size * 1.55) + 40)

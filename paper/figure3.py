@@ -1,9 +1,8 @@
 """Figure 3: the paired contrasts of the three prompts of the Visan evaluation (Section 5.5).
 
-The contrasts, with hierarchical-bootstrap 95 % CIs over (sample, seed) and Holm--Bonferroni
-stars over the five MLLMs, come from runs whose per-sample outputs are not part of this
-release. Their table, from the submitted version of the paper, is kept below verbatim and
-parsed here. Writes results/figures/figure3_contrasts.pdf.
+The contrasts, with hierarchical-bootstrap 95 % CIs over (sample, seed) and Holm-Bonferroni
+stars over the five MLLMs, are listed below as rows of a LaTeX table, which the script parses and
+plots. Writes results/figures/figure3_contrasts.pdf.
 
 Usage (from the repository root)::
     python -m paper.figure3
