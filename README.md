@@ -79,17 +79,15 @@ python -m paper.figure3         # Figure 3
 python -m paper.figure5         # Figure 5
 ```
 
-| Paper | Experiment | Script | Saved runs |
+| Paper | Experiment | Script | Data |
 |---|---|---|---|
 | Figure 1 | | `paper/figure1.py` | WIT sample `Economy_long_term_0146` |
 | Table 2, Figure 2 (Section 5.2) | `experiments/drift.py` | `paper/table2_figure2.py` | `outputs/drift.tar.gz` |
 | Table 3 (Section 5.3) | `experiments/attention.py` | `paper/table3.py` | `outputs/attention.tar.gz`, `outputs/drift.tar.gz` |
 | Table 5 (Section 5.4) | `experiments/reinjection.py` | `paper/table5.py` | `outputs/reinjection.tar.gz` |
 | Figure 4 (Section 5.6) | `experiments/decomposition.py` | `paper/figure4.py` | `outputs/decomposition.tar.gz` |
-| Figure 3, Figure 5 (Section 5.5) | | `paper/figure3.py`, `paper/figure5.py` | not included |
-
-`paper/figure3.py` lists the contrasts of Figure 3 and plots them, and `paper/figure5.py` reads the
-errors of Figure 5 from `paper/figure5_source.pdf`.
+| Figure 3 (Section 5.5) | | `paper/figure3.py` | the contrasts listed in the script |
+| Figure 5 (Appendix E) | | `paper/figure5.py` | `paper/figure5_source.pdf` |
 
 ## Experiments
 
